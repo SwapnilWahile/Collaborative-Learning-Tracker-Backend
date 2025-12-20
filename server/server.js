@@ -21,26 +21,25 @@ io.on('connection', (socket) => {
     socket.broadcast.emit('receive-notification', data);
   });
 
-  // When a plan is added by instructor
-  socket.on('addPlan', (plan) => {
-    io.emit('newNotification', {
-      message: `New plan added: ${plan.name}`,
+  socket.on("addPlan", (addPlan) => {
+    socket.broadcast.emit("newNotification", {
+      message: `New plan added: ${addPlan?.newPlan.name}`,
+      time: new Date().toISOString(),
+    });
+  });
+
+
+  socket.on("addTask", (addTask ) => {
+    socket.broadcast.emit("newNotification", {
+      message: `New task added: ${addTask?.task.title}`,
       time: new Date().toISOString(),
     });
   });
 
   // When a task is added under a plan
-  socket.on('addTask', (task) => {
-    io.emit('newNotification', {
-      message: `New task added under plan ${task.planName}: ${task.title}`,
-      time: new Date().toISOString(),
-    });
-  });
-
-  // When a task is added under a plan
-  socket.on('updateTask', (task) => {
-    io.emit('newNotification', {
-      message: `${task.title} updated under plan ${task.planName}.`,
+  socket.on('updateTask', (updateTask) => {
+    socket.broadcast.emit('newNotification', {
+      message: `${updateTask?.task.title} updated under plan ${updateTask?.task.planName}.`,
       time: new Date().toISOString(),
     });
   });
